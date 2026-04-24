@@ -1,5 +1,8 @@
 Rails.application.routes.draw do
   namespace :api do
+    resources :matches
+    resources :events
+    resources :players
     resources :todos do
       member do
         patch 'update_completed'

@@ -10,7 +10,28 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_24_094926) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_24_145052) do
+  create_table "events", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "event_type"
+    t.integer "minute"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "matches", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "match_date"
+    t.string "title"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "players", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.string "position"
+    t.datetime "updated_at", null: false
+  end
+
   create_table "todos", force: :cascade do |t|
     t.boolean "completed"
     t.datetime "created_at", null: false
