@@ -18,7 +18,7 @@ class Api::MatchesController < ApplicationController
     @match = Match.new(match_params)
 
     if @match.save
-      render json: @match, status: :created, location: @match
+      render json: @match, status: :created, location: api_match_url(@match)
     else
       render json: @match.errors, status: :unprocessable_content
     end
@@ -31,6 +31,20 @@ class Api::MatchesController < ApplicationController
     else
       render json: @match.errors, status: :unprocessable_content
     end
+  end
+
+  # find Match by id and show event data
+
+  def events
+    match = Match.find(params[:id])
+    events = match.events.includes(:player)
+
+    render json: events.as_json(
+      include: {
+        player: { only: [:id, :name, :position]}
+      },
+      only: [:id, :event_type, :minute]
+    )
   end
 
   # DELETE /matches/1

@@ -18,7 +18,7 @@ class Api::PlayersController < ApplicationController
     @player = Player.new(player_params)
 
     if @player.save
-      render json: @player, status: :created, location: @player
+      render json: @player, status: :created, location: api_player_url(@player)
     else
       render json: @player.errors, status: :unprocessable_content
     end

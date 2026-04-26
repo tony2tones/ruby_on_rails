@@ -3,7 +3,6 @@ class CreatePlayers < ActiveRecord::Migration[8.1]
     create_table :players do |t|
       t.string :name
       t.string :position
-
       t.timestamps
     end
   end

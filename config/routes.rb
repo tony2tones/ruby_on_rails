@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   namespace :api do
-    resources :matches
+    resources :matches do
+      get 'events', on: :member
+    end
     resources :events
     resources :players
     resources :todos do
@@ -9,6 +11,4 @@ Rails.application.routes.draw do
       end
     end
   end
-
-  # get "up" => "rails/health#show", as: :rails_health_check
 end

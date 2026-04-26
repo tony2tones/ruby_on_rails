@@ -3,7 +3,11 @@
 one:
   event_type: MyString
   minute: 1
+  match: one
+  player: one
 
 two:
   event_type: MyString
   minute: 1
+  match: one
+  player: one

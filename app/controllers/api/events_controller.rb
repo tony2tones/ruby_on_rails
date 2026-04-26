@@ -18,7 +18,7 @@ class Api::EventsController < ApplicationController
     @event = Event.new(event_params)
 
     if @event.save
-      render json: @event, status: :created, location: @event
+      render json: @event, status: :created, location: api_event_url(@event)
     else
       render json: @event.errors, status: :unprocessable_content
     end
@@ -46,6 +46,6 @@ class Api::EventsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def event_params
-      params.expect(event: [ :event_type, :minute ])
+      params.expect(event: [ :event_type, :minute, :match_id, :player_id ])
     end
 end
