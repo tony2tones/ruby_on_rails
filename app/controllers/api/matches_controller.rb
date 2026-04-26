@@ -41,9 +41,9 @@ class Api::MatchesController < ApplicationController
 
     render json: events.as_json(
       include: {
-        player: { only: [:id, :name, :position]}
+        player: { only: [ :id, :name, :position ] }
       },
-      only: [:id, :event_type, :minute]
+      only: [ :id, :event_type, :minute ]
     )
   end
 
